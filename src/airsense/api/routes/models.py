@@ -1,13 +1,13 @@
 """Forecasting metrics and explainability endpoints."""
 
 import json
-from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 
+from airsense.core.paths import PROJECT_ROOT
+
 router = APIRouter(tags=["Model Intelligence"])
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
 METRICS_DIR = PROJECT_ROOT / "artifacts" / "metrics"
 
 

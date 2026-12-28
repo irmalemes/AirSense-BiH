@@ -1,0 +1,93 @@
+name: AirSense CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Code quality and automated tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      POSTGRES_DB: airsense
+      POSTGRES_USER: airsense
+      POSTGRES_PASSWORD: airsense_ci
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5433"
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+      PREFECT_SERVER_EPHEMERAL_STARTUP_TIMEOUT_SECONDS: "120"
+      DO_NOT_TRACK: "1"
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: airsense
+          POSTGRES_USER: airsense
+          POSTGRES_PASSWORD: airsense_ci
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U airsense -d airsense"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c constraints.txt -e ".[dev]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Check formatting
+        run: ruff format --check .
+
+      - name: Apply database migrations
+        run: alembic upgrade head
+
+      - name: Seed reference data
+        run: python -m scripts.seed_database
+
+      - name: Run automated tests
+        run: pytest -q -W error
+
+  docker:
+    name: Docker build verification
+    runs-on: ubuntu-latest
+    needs: quality
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build application image
+        run: docker build -t airsense-bih:ci .
+
+      - name: Verify application imports
+        run: |
+          docker run --rm airsense-bih:ci python -c \
+            "from airsense.api.main import app; from airsense.core.paths import PROJECT_ROOT; assert str(PROJECT_ROOT) == '/app'; print('Application imports verified')"

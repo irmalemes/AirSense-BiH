@@ -1,0 +1,33 @@
+x-development-environment: &development-environment
+  AIRSENSE_PROJECT_ROOT: /app
+  PYTHONPATH: /app/src
+
+services:
+  api:
+    environment:
+      <<: *development-environment
+
+    volumes:
+      - ./src:/app/src:ro
+
+  frontend:
+    environment:
+      <<: *development-environment
+
+    volumes:
+      - ./src:/app/src:ro
+      - ./frontend:/app/frontend:ro
+
+  migrate:
+    environment:
+      <<: *development-environment
+
+    volumes:
+      - ./src:/app/src:ro
+
+  etl:
+    environment:
+      <<: *development-environment
+
+    volumes:
+      - ./src:/app/src:ro

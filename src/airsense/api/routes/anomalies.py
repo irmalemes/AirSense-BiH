@@ -9,10 +9,9 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 
 from airsense.api.routes.analytics import CityID, validate_period
+from airsense.core.paths import PROJECT_ROOT
 
 router = APIRouter(tags=["Anomaly Detection"])
-
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
 
 ANOMALY_PATH = PROJECT_ROOT / "artifacts" / "metrics" / "anomaly_scores.csv.gz"
 

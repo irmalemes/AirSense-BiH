@@ -1,13 +1,12 @@
 """Centralized application settings."""
 
 from functools import lru_cache
-from pathlib import Path
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+from airsense.core.paths import PROJECT_ROOT
 
 
 class Settings(BaseSettings):

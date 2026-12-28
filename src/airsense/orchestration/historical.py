@@ -1,7 +1,6 @@
 """Prefect orchestration for historical environmental ingestion."""
 
 from datetime import date
-from pathlib import Path
 from time import sleep
 
 import yaml
@@ -12,6 +11,7 @@ from scripts.plan_historical_backfill import (
 )
 from sqlalchemy import func, select
 
+from airsense.core.paths import PROJECT_ROOT
 from airsense.db.models import AirQualityHourly, WeatherHourly
 from airsense.db.session import session_scope
 from airsense.ingestion.bronze import store_raw_response
@@ -24,8 +24,6 @@ from airsense.transformation.hourly import (
     DataQualityError,
     transform_hourly,
 )
-
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 HISTORICAL_SOURCES = (
     AIR_QUALITY_SOURCE,

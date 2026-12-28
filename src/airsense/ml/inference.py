@@ -7,6 +7,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from airsense.core.paths import PROJECT_ROOT
 from airsense.ml.features import (
     FEATURE_COLUMNS,
     FORECAST_HORIZON,
@@ -17,8 +18,6 @@ from airsense.ml.training import (
     MODEL_NAMES,
     predict_candidate,
 )
-
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 MODEL_PATH = PROJECT_ROOT / "artifacts" / "models" / "forecasting_model.joblib"
 
