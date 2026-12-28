@@ -1,0 +1,59 @@
+
+backfill:
+  name: historical_2024_2025
+  start_date: "2024-01-01"
+  end_date: "2025-12-31"
+  timezone: UTC
+  frequency: hourly
+  chunk_strategy: calendar_month
+  city_selection: all_configured
+
+  sources:
+    open_meteo_air_quality:
+      enabled: true
+      domain: cams_europe
+      data_type: modelled
+
+    open_meteo_weather_archive:
+      enabled: true
+      model: era5
+      data_type: reanalysis
+
+execution:
+  max_concurrent_requests: 1
+  request_interval_seconds: 2
+  request_timeout_seconds: 60
+  max_retries: 3
+  retry_backoff_seconds: 2
+  exponential_backoff: true
+  respect_retry_after: true
+  resume_failed_chunks: true
+
+storage:
+  preserve_raw_payload: true
+  preserve_request_metadata: true
+  preserve_response_metadata: true
+  preserve_source_coordinates: true
+  preserve_retrieval_timestamp: true
+
+quality:
+  require_exact_timestamp_coverage: true
+  require_unique_timestamps: true
+  require_chronological_order: true
+  require_expected_variables: true
+  require_expected_units: true
+  require_utc_offset: true
+  reject_non_finite_values: true
+  flag_physical_range_violations: true
+  preserve_extreme_valid_values: true
+  allow_missing_values: false
+  auto_impute_missing_values: false
+  quarantine_invalid_chunks: true
+
+completion:
+  require_all_expected_chunks: true
+  require_all_sources: true
+  require_all_cities: true
+  require_silver_validation: true
+  require_temporal_alignment: true
+  generate_coverage_report: true

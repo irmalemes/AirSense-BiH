@@ -1,0 +1,53 @@
+
+observed_sensors:
+  provider: OpenAQ
+  api_version: v3
+  data_type: observed
+  parameter_id: 2
+  parameter_name: pm25
+  expected_unit: "µg/m³"
+  frequency: hourly
+  timezone: UTC
+
+  candidates:
+    - city_id: sarajevo
+      city: Sarajevo
+      location_id: 9598
+      sensor_id: 5077681
+      provider_name: AirNow
+      instrument_category: Government Monitor
+      latitude: 43.856665
+      longitude: 18.398205
+      license_id: 33
+      license_name: US Public Domain
+      selection_status: primary_candidate
+      enabled_for_discovery: true
+
+    - city_id: banja_luka
+      city: Banja Luka
+      location_id: 235500
+      sensor_id: 1354126
+      provider_name: AirNow
+      instrument_category: Government Monitor
+      latitude: 44.7725
+      longitude: 17.185556
+      license_id: 33
+      license_name: US Public Domain
+      selection_status: primary_candidate
+      enabled_for_discovery: true
+
+  discovery:
+    page_size: 1000
+    max_pages: 20
+    request_timeout_seconds: 60
+    request_interval_seconds: 2
+
+  quality:
+    allow_missing_hours: true
+    allow_negative_values: false
+    allow_non_finite_values: false
+    allow_duplicate_timestamps: false
+    exclude_source_flagged_records: true
+    require_known_flag_status: true
+    preserve_extreme_positive_values: true
+    impute_missing_values: false

@@ -1,0 +1,56 @@
+
+sources:
+  open_meteo_air_quality:
+    enabled: true
+    provider: Open-Meteo
+    upstream_provider: CAMS
+    data_type: modelled
+    endpoint: https://air-quality-api.open-meteo.com/v1/air-quality
+    timezone: UTC
+    hourly_variables:
+      - pm2_5
+      - pm10
+      - nitrogen_dioxide
+      - sulphur_dioxide
+      - carbon_monoxide
+      - ozone
+
+  open_meteo_weather_archive:
+    enabled: true
+    provider: Open-Meteo
+    data_type: reanalysis
+    endpoint: https://archive-api.open-meteo.com/v1/archive
+    timezone: UTC
+    hourly_variables:
+      - temperature_2m
+      - relative_humidity_2m
+      - wind_speed_10m
+      - wind_direction_10m
+      - precipitation
+      - surface_pressure
+
+  open_meteo_weather_forecast:
+    enabled: true
+    provider: Open-Meteo
+    data_type: forecast
+    endpoint: https://api.open-meteo.com/v1/forecast
+    timezone: UTC
+    hourly_variables:
+      - temperature_2m
+      - relative_humidity_2m
+      - wind_speed_10m
+      - wind_direction_10m
+      - precipitation
+      - surface_pressure
+
+  openaq:
+    enabled: false
+    provider: OpenAQ
+    data_type: observed
+    endpoint: https://api.openaq.org/v3
+    requires_api_key: true
+
+  eea:
+    enabled: false
+    provider: European Environment Agency
+    data_type: observed
