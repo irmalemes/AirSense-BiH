@@ -14,6 +14,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DO_NOT_TRACK=1
 
 WORKDIR /app
+ENV PYTHONPATH=/app:/app/src
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libgomp1 \

@@ -1,19 +1,20 @@
 x-development-environment: &development-environment
   AIRSENSE_PROJECT_ROOT: /app
-  PYTHONPATH: /app/src
+  PYTHONPATH: /app:/app/src
+  PREFECT_SERVER_EPHEMERAL_STARTUP_TIMEOUT_SECONDS: "120"
+  PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+  DO_NOT_TRACK: "1"
 
 services:
   api:
     environment:
       <<: *development-environment
-
     volumes:
       - ./src:/app/src:ro
 
   frontend:
     environment:
       <<: *development-environment
-
     volumes:
       - ./src:/app/src:ro
       - ./frontend:/app/frontend:ro
@@ -21,13 +22,11 @@ services:
   migrate:
     environment:
       <<: *development-environment
-
     volumes:
       - ./src:/app/src:ro
 
   etl:
     environment:
       <<: *development-environment
-
     volumes:
       - ./src:/app/src:ro
